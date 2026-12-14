@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../BatchZip.Core/BatchZip.Core.csproj" />
+
+  </ItemGroup>
+</Project>

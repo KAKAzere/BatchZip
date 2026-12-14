@@ -1,0 +1,7 @@
+<Solution><Configurations><Platform Name="x64" /></Configurations>
+  <Project Path="BatchZip.App/BatchZip.App.csproj" />
+  <Project Path="BatchZip.Core/BatchZip.Core.csproj" />
+  <Project Path="BatchZip.Infrastructure/BatchZip.Infrastructure.csproj" />
+  <Project Path="BatchZip.Tests/BatchZip.Tests.csproj" />
+  <Project Path="BatchZip.CompressionHost/BatchZip.CompressionHost.csproj" />
+</Solution>

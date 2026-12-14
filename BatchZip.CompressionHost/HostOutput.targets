@@ -1,0 +1,20 @@
+<Project>
+  <!-- Build dependency only. The client never loads the host assembly. -->
+  <ItemGroup>
+    <ProjectReference Include="../BatchZip.CompressionHost/BatchZip.CompressionHost.csproj"
+                      ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <Target Name="StageCompressionHost" AfterTargets="Build">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)BatchZip.CompressionHost.csproj" Targets="GetTargetPath"
+             Properties="Configuration=$(Configuration);Platform=$(Platform);Major=$(Major)">
+      <Output TaskParameter="TargetOutputs" ItemName="_HostPath"/>
+    </MSBuild>
+    <ItemGroup>
+      <_HostFiles Include="@(_HostPath);@(_HostPath->'%(RootDir)%(Directory)%(Filename).exe');@(_HostPath->'%(RootDir)%(Directory)%(Filename).runtimeconfig.json');@(_HostPath->'%(RootDir)%(Directory)%(Filename).deps.json')"/>
+    </ItemGroup>
+    <Copy SourceFiles="@(_HostFiles)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true"/>
+  </Target>
+  <Target Name="PublishCompressionHost" AfterTargets="Publish">
+    <Copy SourceFiles="@(_HostFiles)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>

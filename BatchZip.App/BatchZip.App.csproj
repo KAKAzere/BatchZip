@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKDeploymentManagerInitialize>false</WindowsAppSDKDeploymentManagerInitialize>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BatchZip.Core/BatchZip.Core.csproj" />
+    <ProjectReference Include="../BatchZip.Infrastructure/BatchZip.Infrastructure.csproj" />
+  </ItemGroup>
+  <Target Name="IncludeWinUIResources" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetDir)App.xbf;$(TargetDir)MainWindow.xbf;$(TargetDir)BatchZip.App.pri" DestinationFolder="$(PublishDir)" />
+  </Target>
+  <Import Project="../BatchZip.CompressionHost/HostOutput.targets" />
+</Project>

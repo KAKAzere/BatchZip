@@ -1,1 +1,0 @@
-"""BatchZip compression core."""

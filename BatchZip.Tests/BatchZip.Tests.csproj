@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BatchZip.Core/BatchZip.Core.csproj" />
+    <ProjectReference Include="../BatchZip.Infrastructure/BatchZip.Infrastructure.csproj" />
+  </ItemGroup>
+  <Import Project="../BatchZip.CompressionHost/HostOutput.targets" />
+</Project>
